@@ -59,12 +59,22 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
           style={{ scale }}
           className={cn("relative origin-top overflow-hidden rounded-[var(--radius-card)] text-deep", tints[index % tints.length])}
         >
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-[var(--gap)] gap-y-[clamp(1.5rem,3vw,2.5rem)] p-[clamp(1.25rem,2.6vw,2.5rem)] lg:min-h-[clamp(22rem,30vw,28rem)] lg:grid-cols-12">
+          <div
+            className={cn(
+              "grid gap-x-[var(--gap)] gap-y-[clamp(1.25rem,2.6vw,2rem)] p-[clamp(1.5rem,3vw,2.75rem)]",
+              item.imageSrc
+                ? "grid-cols-[minmax(0,1fr)_auto] lg:min-h-[clamp(22rem,30vw,28rem)] lg:grid-cols-12"
+                : "grid-cols-1 lg:min-h-[clamp(16rem,22vw,20rem)]",
+            )}
+          >
             <motion.p
               aria-hidden="true"
               variants={blur}
               custom={0.05}
-              className="col-start-1 row-start-1 whitespace-nowrap text-[length:var(--text-small)] font-medium leading-none tabular-nums opacity-70 lg:col-span-7"
+              className={cn(
+                "whitespace-nowrap text-[length:var(--text-small)] font-medium leading-none tabular-nums opacity-70",
+                item.imageSrc ? "col-start-1 row-start-1 lg:col-span-7" : "col-start-1",
+              )}
             >
               {String(index + 1).padStart(2, "0")}
             </motion.p>
@@ -88,31 +98,50 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
                 </motion.div>
               </div>
             )}
-            <div className="col-span-2 row-start-2 flex min-w-0 flex-col gap-[clamp(0.75rem,1.4vw,1.25rem)] self-end lg:col-span-7 lg:row-start-2">
+            <div
+              className={cn(
+                "flex min-w-0 flex-col gap-[clamp(0.75rem,1.4vw,1.25rem)] self-end",
+                item.imageSrc
+                  ? "col-span-2 row-start-2 lg:col-span-7 lg:row-start-2"
+                  : "lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-[var(--gap)]",
+              )}
+            >
               <motion.h3
                 variants={blur}
                 custom={0.1}
-                className="max-w-[14em] text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+                className={cn(
+                  "max-w-[14em] text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]",
+                  !item.imageSrc && "lg:col-span-5 lg:self-start",
+                )}
               >
                 {item.title}
               </motion.h3>
-              {item.description && (
-                <motion.p variants={blur} custom={0.18} className="max-w-[36ch] text-[length:var(--text-body)] leading-[1.45] opacity-80 [overflow-wrap:anywhere]">
-                  {item.description}
-                </motion.p>
-              )}
-              {tags.length > 0 && (
-                <motion.div variants={blur} custom={0.26} className="mt-[clamp(0.25rem,0.8vw,0.75rem)] flex flex-wrap gap-2">
-                  {tags.map((tag, tagIndex) => (
-                    <p
-                      key={tagIndex}
-                      className="whitespace-nowrap rounded-full border border-current/20 px-3 py-[0.45rem] font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[var(--label-tracking)]"
-                    >
-                      {tag}
-                    </p>
-                  ))}
-                </motion.div>
-              )}
+              <div className={cn("flex min-w-0 flex-col gap-[clamp(0.75rem,1.4vw,1.1rem)]", !item.imageSrc && "lg:col-span-7")}>
+                {item.description && (
+                  <motion.p
+                    variants={blur}
+                    custom={0.18}
+                    className={cn(
+                      "text-[length:var(--text-body)] leading-[1.6] opacity-85 [overflow-wrap:anywhere]",
+                      item.imageSrc ? "max-w-[36ch]" : "max-w-[62ch]",
+                    )}
+                  >
+                    {item.description}
+                  </motion.p>
+                )}
+                {tags.length > 0 && (
+                  <motion.div variants={blur} custom={0.26} className="mt-[clamp(0.25rem,0.6vw,0.5rem)] flex flex-wrap gap-2">
+                    {tags.map((tag, tagIndex) => (
+                      <p
+                        key={tagIndex}
+                        className="whitespace-nowrap rounded-full border border-current/20 px-3 py-[0.45rem] font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[var(--label-tracking)]"
+                      >
+                        {tag}
+                      </p>
+                    ))}
+                  </motion.div>
+                )}
+              </div>
             </div>
           </div>
           <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />

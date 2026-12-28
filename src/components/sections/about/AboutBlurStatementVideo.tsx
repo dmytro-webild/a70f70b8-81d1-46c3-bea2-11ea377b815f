@@ -1,15 +1,31 @@
 import { Fragment, useId, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Calendar, Clock, Heart, MapPin } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import DrawOnScroll from "@/components/animation/DrawOnScroll";
-import { MotionMedia } from "@/components/kit/Media";
+import Media, { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+type GalleryItem = {
+  imageSrc: string;
+  imageAlt: string;
+  caption?: string;
+};
+
+type AboutHighlight = {
+  icon: "calendar" | "map" | "heart" | "clock";
+  title: string;
+  detail: string;
+};
+
 type AboutBlurStatementVideoProps = {
   title?: string;
+  body?: string;
+  highlights?: AboutHighlight[];
+  gallery?: GalleryItem[];
   curveText?: string;
   curveLabel?: string;
   imageSrc?: string;
@@ -21,15 +37,25 @@ type AboutBlurStatementVideoProps = {
   className?: string;
 };
 
+const HIGHLIGHT_ICONS = {
+  calendar: Calendar,
+  map: MapPin,
+  heart: Heart,
+  clock: Clock,
+} as const;
+
 const TRAVEL = 0.18;
 const SHIFT = (TRAVEL / (1 + 2 * TRAVEL)) * 100;
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const AboutBlurStatementVideo = ({
   title = "Halden® is a design studio shaping bold brands and daring ideas.",
+  body,
+  highlights,
+  gallery,
   curveText = "A studio for brands that want to be remembered",
   curveLabel = "About the studio",
-  imageSrc = "https://images.pexels.com/photos/32897779/pexels-photo-32897779.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  imageSrc,
   imageAlt = "",
   videoSrc,
   playLabel = "Play film",
@@ -142,50 +168,136 @@ const AboutBlurStatementVideo = ({
             ))}
           </div>
         </h2>
+
+        {(body || (highlights && highlights.length > 0)) && (
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: kit.distance }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
+            className="mt-[clamp(2rem,4vw,3rem)] grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-12"
+          >
+            {body && (
+              <div className="rounded-[var(--radius-card)] bg-card p-[clamp(1.5rem,3vw,2.75rem)] lg:col-span-7">
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                  Our Story
+                </p>
+                <p className="mt-4 text-[length:var(--text-body)] leading-[1.7] text-foreground [overflow-wrap:anywhere]">
+                  {body}
+                </p>
+              </div>
+            )}
+
+            {highlights && highlights.length > 0 && (
+              <div className="grid grid-cols-1 gap-[var(--gap)] sm:grid-cols-2 lg:col-span-5">
+                {highlights.map((item, idx) => {
+                  const Icon = HIGHLIGHT_ICONS[item.icon];
+                  const bg = idx % 3 === 0 ? "bg-tint-1" : idx % 3 === 1 ? "bg-tint-2" : "bg-tint-3";
+                  return (
+                    <div
+                      key={`${item.title}-${idx}`}
+                      className={cn(
+                        "flex flex-col justify-between gap-4 rounded-[var(--radius-card)] p-[clamp(1.25rem,2.2vw,1.75rem)] text-deep",
+                        bg,
+                      )}
+                    >
+                      <Icon aria-hidden="true" strokeWidth={1.5} className="size-5 opacity-80" />
+                      <div>
+                        <p className="text-[length:var(--text-h3)] leading-[1.1] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
+                          {item.title}
+                        </p>
+                        <p className="mt-1.5 text-[length:var(--text-small)] leading-[1.45] opacity-80">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </motion.div>
+        )}
+
+        {gallery && gallery.length > 0 && (
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: kit.distance }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: kit.base, ease: kit.ease, delay: 0.12 }}
+            className="mt-[clamp(2rem,4vw,3.25rem)]"
+          >
+            <p className="mb-4 flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:h-2.5 before:w-2 before:shrink-0 before:rounded-t-full before:bg-tint-3 before:content-['']">
+              Brow Work & Tools
+            </p>
+            <div className="grid grid-cols-1 gap-[var(--gap)] sm:grid-cols-3">
+              {gallery.slice(0, 3).map((item, idx) => (
+                <figure key={`${item.imageAlt}-${idx}`} className="flex flex-col gap-3">
+                  <div className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] bg-card">
+                    <Media
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover"
+                    />
+                  </div>
+                  {item.caption && (
+                    <figcaption className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
+                      {item.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
-      <div ref={mediaRef} className="relative h-svh w-full">
-        <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="absolute inset-0 overflow-hidden bg-black will-change-[clip-path]">
-          {videoSrc ? (
-            <motion.video
-              ref={videoRef}
-              src={videoSrc}
-              poster={imageSrc}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              onClick={toggle}
-              aria-label={imageAlt || undefined}
-              style={{ y: reduce ? 0 : y, top: `${-TRAVEL * 100}%`, height: `${(1 + 2 * TRAVEL) * 100}%` }}
-              className="absolute inset-x-0 w-full cursor-pointer object-cover will-change-transform"
-            />
-          ) : (
-            <MotionMedia
-              src={imageSrc}
-              alt={imageAlt}
-              loading="lazy"
-              decoding="async"
-              style={{ y: reduce ? 0 : y, top: `${-TRAVEL * 100}%`, height: `${(1 + 2 * TRAVEL) * 100}%` }}
-              className="absolute inset-x-0 w-full object-cover will-change-transform"
-            />
-          )}
-          {videoSrc && (
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={playing ? pauseLabel : playLabel}
-              className={cn(
-                "absolute left-1/2 top-[39%] grid size-[clamp(4.5rem,8vw,7.5rem)] -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white text-black transition-opacity duration-[var(--dur-fast)]",
-                playing ? "opacity-0 focus-visible:opacity-100" : "opacity-100",
-              )}
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-[8%] size-[32%] fill-current">
-                {playing ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M7 4.5v15l12.5-7.5z" />}
-              </svg>
-            </button>
-          )}
-        </motion.div>
-      </div>
+
+      {(imageSrc || videoSrc) && (
+        <div ref={mediaRef} className="relative h-svh w-full">
+          <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="absolute inset-0 overflow-hidden bg-black will-change-[clip-path]">
+            {videoSrc ? (
+              <motion.video
+                ref={videoRef}
+                src={videoSrc}
+                poster={imageSrc}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                onClick={toggle}
+                aria-label={imageAlt || undefined}
+                style={{ y: reduce ? 0 : y, top: `${-TRAVEL * 100}%`, height: `${(1 + 2 * TRAVEL) * 100}%` }}
+                className="absolute inset-x-0 w-full cursor-pointer object-cover will-change-transform"
+              />
+            ) : (
+              <MotionMedia
+                src={imageSrc}
+                alt={imageAlt}
+                loading="lazy"
+                decoding="async"
+                style={{ y: reduce ? 0 : y, top: `${-TRAVEL * 100}%`, height: `${(1 + 2 * TRAVEL) * 100}%` }}
+                className="absolute inset-x-0 w-full object-cover will-change-transform"
+              />
+            )}
+            {videoSrc && (
+              <button
+                type="button"
+                onClick={toggle}
+                aria-label={playing ? pauseLabel : playLabel}
+                className={cn(
+                  "absolute left-1/2 top-[39%] grid size-[clamp(4.5rem,8vw,7.5rem)] -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white text-black transition-opacity duration-[var(--dur-fast)]",
+                  playing ? "opacity-0 focus-visible:opacity-100" : "opacity-100",
+                )}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-[8%] size-[32%] fill-current">
+                  {playing ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M7 4.5v15l12.5-7.5z" />}
+                </svg>
+              </button>
+            )}
+          </motion.div>
+        </div>
+      )}
     </section>
   );
 };

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { Feather, Flower2, Heart, Scissors, Sparkles } from "lucide-react";
 import { useCoverNext } from "@/components/kit/sectionNeighbour";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import WordSwapHeadline from "@/components/animation/WordSwapHeadline";
@@ -7,6 +8,15 @@ import { MotionMedia } from "@/components/kit/Media";
 
 type ArchImage = { imageSrc: string; imageAlt?: string };
 type Geo = { w: number; gap: number };
+
+const ARCH_ACCENTS = [
+  { bg: "bg-tint-1", Icon: Sparkles, label: "Since 2016" },
+  { bg: "bg-card", Icon: Feather, label: "Threading" },
+  { bg: "bg-tint-2", Icon: Flower2, label: "Lamination" },
+  { bg: "bg-tint-3", Icon: Scissors, label: "Hair Care" },
+  { bg: "bg-card", Icon: Heart, label: "Walk-Ins" },
+  { bg: "bg-tint-1", Icon: Sparkles, label: "Spring Valley" },
+] as const;
 
 type Cta = { text: string; href?: string };
 
@@ -258,6 +268,8 @@ const HeroArchWordmark = ({
   secondaryButton,
   brand,
   items = DEFAULT_ITEMS,
+  featureImageSrc,
+  featureImageAlt,
   introDelay = 0,
   handoff = false,
   ariaLabel,
@@ -272,6 +284,7 @@ const HeroArchWordmark = ({
   useEffect(() => {
     geoRef.current = geo;
   });
+  const singleMode = Boolean(featureImageSrc);
   const list = items.length ? items : DEFAULT_ITEMS;
   const n = tileCount(list.length, geo);
   const tiles = Array.from({ length: n }, (_, i) => list[i % list.length]);
@@ -299,7 +312,7 @@ const HeroArchWordmark = ({
     return () => window.removeEventListener("resize", measure);
   }, []);
   useAnimationFrame((t, delta) => {
-    if (reduce || t < startAt || window.scrollY >= coverAt.current) return;
+    if (singleMode || reduce || t < startAt || window.scrollY >= coverAt.current) return;
     const pitch = geoRef.current.w + geoRef.current.gap;
     x.set(mod(x.get() - (delta / 1000) * (pitch / LOOP_SECONDS), n * pitch));
   });
@@ -337,22 +350,78 @@ const HeroArchWordmark = ({
         </motion.div>
 
         <motion.div style={{ y: stripY }} className="relative min-h-[12rem] flex-1 lg:mt-[clamp(1.5rem,6svh,4rem)]">
-          <div className="@container absolute inset-0 [mask-image:linear-gradient(90deg,transparent,black_20%,black_80%,transparent)] lg:[mask-image:linear-gradient(90deg,transparent,black_14%,black_86%,transparent)]">
-            {tiles.map((item, i) => (
-              <Tile
-                key={`${geo.w}-${n}-${i}`}
-                item={item}
-                index={i}
-                n={n}
-                geo={geo}
-                x={x}
-                animateIn={animateIn}
-                delay={introDelay + 0.15 + i * 0.06}
-                duration={kit.base}
-                ease={kit.ease}
-              />
-            ))}
-          </div>
+          {singleMode && featureImageSrc ? (
+            <div className="absolute inset-0 flex items-end justify-center gap-[clamp(0.5rem,1.2vw,1rem)] px-[var(--gutter)] [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)] lg:[mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+              {ARCH_ACCENTS.slice(0, 3).map((accent, i) => {
+                const Icon = accent.Icon;
+                const hideSmall = i === 0 ? "hidden lg:flex" : i === 1 ? "hidden sm:flex" : "flex";
+                return (
+                  <motion.div
+                    key={`left-${i}`}
+                    initial={animateIn ? { y: "110%" } : false}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: kit.base + 0.2, ease: kit.ease, delay: introDelay + 0.12 + i * 0.06 }}
+                    className={`${hideSmall} relative h-[78%] w-[clamp(5rem,14vw,13rem)] shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-t-full ${accent.bg} pb-[18%] text-deep/75`}
+                  >
+                    <Icon aria-hidden="true" strokeWidth={1.25} className="size-6 lg:size-7" />
+                    <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-80">{accent.label}</p>
+                  </motion.div>
+                );
+              })}
+
+              <motion.div
+                initial={animateIn ? { y: "110%" } : false}
+                animate={{ y: "0%" }}
+                transition={{ duration: kit.base + 0.25, ease: kit.ease, delay: introDelay + 0.18 }}
+                className="relative h-full w-[clamp(12rem,42vw,22rem)] shrink-0 overflow-hidden rounded-t-full bg-card will-change-transform"
+              >
+                <MotionMedia
+                  src={featureImageSrc}
+                  alt={featureImageAlt ?? ""}
+                  loading="eager"
+                  decoding="async"
+                  initial={animateIn ? { scale: 1.08 } : false}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: kit.base + 0.35, ease: kit.ease, delay: introDelay + 0.18 }}
+                  className="size-full object-cover"
+                />
+              </motion.div>
+
+              {ARCH_ACCENTS.slice(3, 6).map((accent, i) => {
+                const Icon = accent.Icon;
+                const hideSmall = i === 2 ? "hidden lg:flex" : i === 1 ? "hidden sm:flex" : "flex";
+                return (
+                  <motion.div
+                    key={`right-${i}`}
+                    initial={animateIn ? { y: "110%" } : false}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: kit.base + 0.2, ease: kit.ease, delay: introDelay + 0.24 + i * 0.06 }}
+                    className={`${hideSmall} relative h-[78%] w-[clamp(5rem,14vw,13rem)] shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-t-full ${accent.bg} pb-[18%] text-deep/75`}
+                  >
+                    <Icon aria-hidden="true" strokeWidth={1.25} className="size-6 lg:size-7" />
+                    <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-80">{accent.label}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="@container absolute inset-0 [mask-image:linear-gradient(90deg,transparent,black_20%,black_80%,transparent)] lg:[mask-image:linear-gradient(90deg,transparent,black_14%,black_86%,transparent)]">
+              {tiles.map((item, i) => (
+                <Tile
+                  key={`${geo.w}-${n}-${i}`}
+                  item={item}
+                  index={i}
+                  n={n}
+                  geo={geo}
+                  x={x}
+                  animateIn={animateIn}
+                  delay={introDelay + 0.15 + i * 0.06}
+                  duration={kit.base}
+                  ease={kit.ease}
+                />
+              ))}
+            </div>
+          )}
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-linear-to-t from-background to-transparent" />
         </motion.div>
 

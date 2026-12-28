@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import Media from "@/components/kit/Media";
 import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -18,6 +19,8 @@ type Plan = {
   period?: string;
   description?: string;
   features?: string[];
+  imageSrc?: string;
+  imageAlt?: string;
   cta?: { text: string; href: string };
   recommended?: boolean;
   badge?: string;
@@ -86,6 +89,17 @@ const PlanCard = ({ plan, index, tint, parallax }: CardProps) => {
           </p>
           {plan.period && <p className="text-[length:var(--text-small)] font-medium opacity-70">{plan.period}</p>}
         </div>
+        {plan.imageSrc && (
+          <div className="aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-background/60">
+            <Media
+              src={plan.imageSrc}
+              alt={plan.imageAlt ?? plan.title}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover"
+            />
+          </div>
+        )}
         {plan.description && <p className="max-w-[32ch] text-[length:var(--text-body)] leading-[1.45] opacity-80 [overflow-wrap:anywhere]">{plan.description}</p>}
         {features.length > 0 && (
           <ul className="flex flex-col gap-3 border-t border-current/15 pt-[clamp(1.25rem,2vw,1.5rem)]">
