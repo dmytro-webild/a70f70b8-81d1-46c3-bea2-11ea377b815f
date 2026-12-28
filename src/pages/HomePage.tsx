@@ -60,7 +60,7 @@ export default function HomePage() {
           ]}
           gallery={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/master-gently-doing-eyebrow-procedure-pretty-female-model_231208-3531.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798482794375-ohdqzv38.webp",
               imageAlt: "eyebrow threading cotton thread spool and precision tweezers flat lay on soft pink marble",
               caption: "Gentle cotton thread shaping"
             },
