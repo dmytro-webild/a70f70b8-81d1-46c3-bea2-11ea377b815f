@@ -195,9 +195,6 @@ const ServicesStackCards = ({
           {cta && (
             <a href={cta.href} className="btn-link shrink-0 self-start whitespace-nowrap lg:self-auto">
               {cta.text}
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.25">
-                <path d="M8 1v14M1 8h14" />
-              </svg>
             </a>
           )}
         </div>
