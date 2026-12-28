@@ -22,6 +22,10 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "FAQ",
+              href: "#faq"
+            },
+            {
               name: "Contact",
               href: "#contact-arch-window"
             }
@@ -30,16 +34,12 @@ export default function Layout() {
           contactHref="tel:6195493458"
           socials={[
             {
-              label: "Instagram",
-              href: "#"
+              label: "Directions",
+              href: "https://maps.google.com/?q=9735+Campo+Rd+Suite+230+Spring+Valley+CA"
             },
             {
-              label: "Facebook",
-              href: "#"
-            },
-            {
-              label: "Yelp",
-              href: "#"
+              label: "Walk-Ins Welcome",
+              href: "#contact-arch-window"
             }
           ]}
           introDelay={1.2}
@@ -67,10 +67,11 @@ export default function Layout() {
           ]}
           message="We welcome walk-ins and phone calls,"
           messageMuted="serving Spring Valley, Casa de Oro, and East County since 2016."
-          email="(619) 549-3458"
-          newsletterTitle="Walk-Ins & Chair Rentals"
-          newsletterDescription="Call (619) 549-3458 for salon chair availability and service questions."
-          submitText="Call Us"
+          phone="(619) 549-3458"
+          phoneHref="tel:6195493458"
+          ctaTitle="Walk-Ins & Chair Rentals"
+          ctaDescription="Call (619) 549-3458 for salon chair availability and service questions."
+          submitText="Call (619) 549-3458"
           links={[
             {
               text: "Home",
@@ -85,16 +86,15 @@ export default function Layout() {
               href: "#services"
             },
             {
+              text: "FAQ",
+              href: "#faq"
+            },
+            {
               text: "Contact",
               href: "#contact-arch-window"
             }
           ]}
           copyright="© 2026 Elegant Brows. 9735 Campo Rd, Suite 230, Spring Valley, CA 91977 · (619) 549-3458"
-          namePlaceholder="Name"
-          emailPlaceholder="Phone Number"
-          successText="Thank you for reaching out."
-          sendingText="Connecting..."
-          errorText="Please call (619) 549-3458 directly."
         />
       </footer>
     </div>

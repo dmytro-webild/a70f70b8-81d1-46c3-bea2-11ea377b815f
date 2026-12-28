@@ -1,27 +1,23 @@
-import { Fragment, useId, useRef } from "react";
+import { Fragment, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Clock, MapPin, Phone } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { MotionMedia } from "@/components/kit/Media";
-import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-type ContactData = { name: string; email: string; projectType: string; message: string };
 
 type ContactArchWindowProps = {
   title?: string;
   description?: string;
-  email?: string;
-  projectTypes?: string[];
-  fields?: { name?: string; email?: string; projectType?: string; message?: string };
+  phone?: string;
+  phoneHref?: string;
+  address?: string;
+  addressNote?: string;
+  directionsHref?: string;
+  walkInNote?: string;
   submitText?: string;
-  successTitle?: string;
-  successDescription?: string;
-  sendingText?: string;
-  errorText?: string;
-  onSubmit?: (data: ContactData) => void;
   imageSrc?: string;
   imageAlt?: string;
   ariaLabel?: string;
@@ -29,36 +25,24 @@ type ContactArchWindowProps = {
 };
 
 const ContactArchWindow = ({
-  title = "Let's make something people remember",
-  description = "Tell us a little about the project. We reply within two working days.",
-  email,
-  projectTypes = ["Brand identity", "Website", "Product design", "Something else"],
-  fields,
-  submitText = "Send message",
-  successTitle = "Thanks, message received",
-  successDescription = "We will get back to you within two working days.",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
-  onSubmit,
+  title = "Visit Elegant Brows in Spring Valley",
+  description = "Located in Casa de Oro Shopping Center. Walk-ins welcome, or call ahead for service inquiries.",
+  phone = "(619) 549-3458",
+  phoneHref = "tel:6195493458",
+  address = "9735 Campo Rd, Suite 230, Spring Valley, CA 91977",
+  addressNote = "Inside the Casa de Oro Shopping Center",
+  directionsHref = "https://maps.google.com/?q=9735+Campo+Rd+Suite+230+Spring+Valley+CA",
+  walkInNote = "Walk-ins welcome throughout the week, or call ahead — all inquiries are handled by phone.",
+  submitText = "Call (619) 549-3458",
   imageSrc,
   imageAlt = "",
   ariaLabel,
   className,
 }: ContactArchWindowProps) => {
-  const form = useSiteForm((fields) =>
-    onSubmit?.({
-      name: fields.name ?? "",
-      email: fields.email ?? "",
-      projectType: fields.projectType ?? "",
-      message: fields.message ?? "",
-    }),
-  );
-  const uid = useId();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const onPhoto = Boolean(imageSrc);
-  const labels = { name: "Name", email: "Email", projectType: "Project type", message: "Message", ...fields };
   const words = title.split(/\s+/).filter(Boolean);
 
   const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start start"] });
@@ -76,17 +60,11 @@ const ContactArchWindow = ({
   const hidden = { opacity: 0, y: kit.distance };
   const shown = { opacity: 1, y: 0 };
 
-  const inputClass = cn(
-    "w-full min-w-0 rounded-[var(--radius)] border px-4 py-3 text-[length:var(--text-body)] leading-[1.3] outline-none transition-colors",
-    onPhoto ? "border-white/25 bg-white/10 text-white placeholder:text-white/60 focus:border-white" : "border-border bg-background text-foreground placeholder:text-muted-foreground focus:border-foreground",
-  );
-  const labelClass = cn("text-[length:var(--text-small)] font-medium leading-[1.2]", onPhoto ? "text-white/70" : "text-muted-foreground");
-
   const heading = (
     <div className="flex min-w-0 flex-col gap-5">
-      <h2 aria-label={title} className="max-w-[12em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
+      <h2 aria-label={title} className="max-w-[12em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
         {words.map((word, i) => (
-          <Fragment key={i}>
+          <Fragment key={`${word}-${i}`}>
             <motion.div
               aria-hidden="true"
               initial={reduce ? false : hidden}
@@ -107,65 +85,63 @@ const ContactArchWindow = ({
           whileInView={shown}
           viewport={{ once: true, margin: "0px 0px -20% 0px" }}
           transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-          className={cn("max-w-[32em] text-[length:var(--text-body-lg)] leading-[1.35]", onPhoto ? "text-white/80" : "text-muted-foreground")}
+          className={cn("max-w-[32em] text-[length:var(--text-body-lg)] leading-[1.4]", onPhoto ? "text-white/80" : "text-muted-foreground")}
         >
           {description}
         </motion.p>
       )}
-      {email && (
-        <a href={`mailto:${email}`} className={cn("btn-link w-fit text-[length:var(--text-h3)] [overflow-wrap:anywhere]", onPhoto && "text-white")}>
-          {email}
-        </a>
-      )}
     </div>
   );
 
-  const panel = form.sent ? (
-    <div role="status" className="flex min-h-[18rem] flex-col justify-center gap-3">
-      <h3 className="text-[length:var(--text-h2)] leading-[1.05] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)]">{successTitle}</h3>
-      <p className={cn("max-w-[36ch] text-[length:var(--text-body)] leading-[1.4]", onPhoto ? "text-white/75" : "text-muted-foreground")}>{successDescription}</p>
-    </div>
-  ) : (
-    <form onSubmit={form.onSubmit} className="flex flex-col gap-5">
-      {form.honeypot}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <label htmlFor={`${uid}-name`} className="flex min-w-0 flex-col gap-2">
-          <p className={labelClass}>{labels.name}</p>
-          <input id={`${uid}-name`} required name="name" autoComplete="name" className={inputClass} />
-        </label>
-        <label htmlFor={`${uid}-email`} className="flex min-w-0 flex-col gap-2">
-          <p className={labelClass}>{labels.email}</p>
-          <input id={`${uid}-email`} required type="email" name="email" autoComplete="email" className={inputClass} />
-        </label>
+  const panel = (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2 border-b border-current/15 pb-6">
+        <p className={cn("flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[var(--label-tracking)]", onPhoto ? "text-white/70" : "text-muted-foreground")}>
+          <Phone aria-hidden="true" strokeWidth={1.5} className="size-3.5" />
+          Call Us Directly
+        </p>
+        <a
+          href={phoneHref}
+          className={cn(
+            "w-fit text-[length:var(--text-h2)] leading-[1.1] tracking-[var(--heading-tracking)] tabular-nums transition-opacity duration-[var(--dur-fast)] hover:opacity-75 [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]",
+            onPhoto ? "text-white" : "text-deep",
+          )}
+        >
+          {phone}
+        </a>
       </div>
-      {projectTypes.length > 0 && (
-        <label htmlFor={`${uid}-type`} className="flex min-w-0 flex-col gap-2">
-          <p className={labelClass}>{labels.projectType}</p>
-          <select id={`${uid}-type`} name="projectType" defaultValue={projectTypes[0]} className={cn(inputClass, "cursor-pointer appearance-none")}>
-            {projectTypes.map((type) => (
-              <option key={type} value={type} className="bg-background text-foreground">
-                {type}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      <label htmlFor={`${uid}-message`} className="flex min-w-0 flex-col gap-2">
-        <p className={labelClass}>{labels.message}</p>
-        <textarea id={`${uid}-message`} required name="message" rows={4} className={cn(inputClass, "resize-none")} />
-      </label>
-      <button type="submit" disabled={form.sending} aria-live="polite" className={cn(onPhoto ? "btn-secondary" : "btn-primary", "mt-1 w-full")}>
-        <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
-      </button>
-    </form>
+
+      <div className="flex items-start gap-3">
+        <MapPin aria-hidden="true" strokeWidth={1.5} className="mt-1 size-4 shrink-0 opacity-75" />
+        <div className="flex flex-col gap-1">
+          <p className="text-[length:var(--text-body)] font-medium leading-[1.4]">{address}</p>
+          {addressNote && <p className={cn("text-[length:var(--text-small)] leading-[1.4]", onPhoto ? "text-white/75" : "text-muted-foreground")}>{addressNote}</p>}
+          {directionsHref && (
+            <a href={directionsHref} className={cn("btn-link mt-1 w-fit text-[length:var(--text-small)]", onPhoto && "text-white")}>
+              Get Directions
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div className="flex items-start gap-3">
+        <Clock aria-hidden="true" strokeWidth={1.5} className="mt-1 size-4 shrink-0 opacity-75" />
+        <p className={cn("text-[length:var(--text-small)] leading-[1.5]", onPhoto ? "text-white/80" : "text-muted-foreground")}>{walkInNote}</p>
+      </div>
+
+      <a href={phoneHref} className={cn(onPhoto ? "btn-secondary" : "btn-primary", "mt-1 w-full")}>
+        <Phone aria-hidden="true" strokeWidth={1.5} className="size-4" />
+        <p className="btn-label">{submitText}</p>
+      </a>
+    </div>
   );
 
   if (!onPhoto) {
     return (
       <section ref={ref} aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
-        <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-10 lg:grid-cols-12">
+        <div className="mx-auto grid w-[var(--container)] grid-cols-1 items-center gap-x-[var(--gap)] gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-6">{heading}</div>
-          <div className="kit-card min-w-0 p-[clamp(1.25rem,2.4vw,2.5rem)] lg:col-span-6 xl:col-span-5 xl:col-start-8">{panel}</div>
+          <div className="kit-card min-w-0 p-[clamp(1.5rem,2.8vw,2.75rem)] lg:col-span-6 xl:col-span-5 xl:col-start-8">{panel}</div>
         </div>
       </section>
     );

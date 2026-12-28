@@ -1,10 +1,9 @@
-import { useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { Phone } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
-import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -16,16 +15,11 @@ type FooterNewsletterRevealProps = {
   socials?: Link[];
   message?: string;
   messageMuted?: string;
-  email?: string;
-  newsletterTitle?: string;
-  newsletterDescription?: string;
-  namePlaceholder?: string;
-  emailPlaceholder?: string;
+  phone?: string;
+  phoneHref?: string;
+  ctaTitle?: string;
+  ctaDescription?: string;
   submitText?: string;
-  successText?: string;
-  sendingText?: string;
-  errorText?: string;
-  onSubscribe?: (data: { name: string; email: string }) => void;
   links?: Link[];
   copyright?: string;
   ariaLabel?: string;
@@ -33,37 +27,21 @@ type FooterNewsletterRevealProps = {
 };
 
 const FooterNewsletterReveal = ({
-  brand = "Studio",
+  brand = "Elegant Brows",
   logoSrc,
-  socials = [
-    { text: "BE", href: "#" },
-    { text: "IG", href: "#" },
-    { text: "X", href: "#" },
-  ],
-  message = "We would love to hear from you,",
-  messageMuted = "whether you have a project in mind or just want to say hi.",
-  email = "hello@studio.com",
-  newsletterTitle = "Join our newsletter",
-  newsletterDescription = "A monthly note on design, type and the work.",
-  namePlaceholder = "Name",
-  emailPlaceholder = "Email",
-  submitText = "Send",
-  successText = "Thanks, you are on the list.",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
-  onSubscribe,
-  links = [
-    { text: "Projects", href: "#" },
-    { text: "About", href: "#" },
-    { text: "Blog", href: "#" },
-    { text: "Contact", href: "#" },
-  ],
+  socials = [],
+  message = "We welcome walk-ins and phone calls,",
+  messageMuted = "serving Spring Valley, Casa de Oro, and East County since 2016.",
+  phone = "(619) 549-3458",
+  phoneHref = "tel:6195493458",
+  ctaTitle = "Walk-Ins & Chair Rentals",
+  ctaDescription = "Call (619) 549-3458 for salon chair availability and service questions.",
+  submitText = "Call (619) 549-3458",
+  links = [],
   copyright,
   ariaLabel,
   className,
 }: FooterNewsletterRevealProps) => {
-  const form = useSiteForm((fields) => onSubscribe?.({ name: fields.name ?? "", email: fields.email ?? "" }));
-  const uid = useId();
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const letters = Array.from(brand);
@@ -82,7 +60,7 @@ const FooterNewsletterReveal = ({
           {socials.length > 0 && (
             <ul className="flex flex-wrap justify-end gap-x-3 gap-y-1 text-[length:var(--text-small)] font-medium leading-[1.2]">
               {socials.map((social, index) => (
-                <li key={index} className="flex items-center gap-3">
+                <li key={`${social.text}-${index}`} className="flex items-center gap-3">
                   {index > 0 && <p aria-hidden="true" className="text-muted-foreground">/</p>}
                   <a href={social.href ?? "#"} className="whitespace-nowrap transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
                     {social.text}
@@ -105,45 +83,35 @@ const FooterNewsletterReveal = ({
               <div className="inline">{message}</div>
               {messageMuted && <> <div className="inline not-italic text-muted-foreground">{messageMuted}</div></>}
             </motion.div>
-            {email && (
+            {phone && (
               <motion.a
-                href={`mailto:${email}`}
+                href={phoneHref}
                 initial={reduce ? false : hidden}
                 whileInView={shown}
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                 transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
                 className="btn-link w-fit text-[length:var(--text-h3)] text-card-foreground [overflow-wrap:anywhere]"
               >
-                {email}
+                {phone}
               </motion.a>
             )}
           </div>
 
-          <div className="flex min-w-0 flex-col lg:col-span-6 xl:col-span-5 xl:col-start-8">
+          <div className="flex min-w-0 flex-col justify-end lg:col-span-6 xl:col-span-5 xl:col-start-8">
             <motion.h2
               initial={reduce ? false : hidden}
               whileInView={shown}
               viewport={{ once: true, margin: "0px 0px -10% 0px" }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.05 }}
-              className="max-w-[8em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+              className="max-w-[10em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
             >
-              {newsletterTitle}
+              {ctaTitle}
             </motion.h2>
-            {newsletterDescription && <p className="mt-3 text-[length:var(--text-small)] font-medium leading-[1.4] text-muted-foreground">{newsletterDescription}</p>}
-            {form.sent ? (
-              <p role="status" className="mt-8 text-[length:var(--text-body-lg)] leading-[1.35]">{successText}</p>
-            ) : (
-              <form onSubmit={form.onSubmit} className="mt-6 flex flex-col gap-4">
-                {form.honeypot}
-                <label htmlFor={`${uid}-name`} className="sr-only">{namePlaceholder}</label>
-                <input id={`${uid}-name`} name="name" autoComplete="name" placeholder={namePlaceholder} className="w-full min-w-0 border-b border-foreground/40 bg-transparent py-3 text-[length:var(--text-body)] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground" />
-                <label htmlFor={`${uid}-email`} className="sr-only">{emailPlaceholder}</label>
-                <input id={`${uid}-email`} required type="email" name="email" autoComplete="email" placeholder={emailPlaceholder} className="w-full min-w-0 border-b border-foreground/40 bg-transparent py-3 text-[length:var(--text-body)] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground" />
-                <button type="submit" disabled={form.sending} aria-live="polite" className="btn-primary mt-2 w-full uppercase">
-                  <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
-                </button>
-              </form>
-            )}
+            {ctaDescription && <p className="mt-3 max-w-[38ch] text-[length:var(--text-small)] font-medium leading-[1.5] text-muted-foreground">{ctaDescription}</p>}
+            <a href={phoneHref} className="btn-primary mt-6 w-full sm:w-fit">
+              <Phone aria-hidden="true" strokeWidth={1.5} className="size-4" />
+              <p className="btn-label">{submitText}</p>
+            </a>
           </div>
         </div>
 
@@ -152,7 +120,7 @@ const FooterNewsletterReveal = ({
             <nav aria-label="Footer">
               <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[length:var(--text-body)]">
                 {links.map((link, index) => (
-                  <li key={index}>
+                  <li key={`${link.text}-${index}`}>
                     <a href={link.href ?? "#"} className="whitespace-nowrap transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
                       {link.text}
                     </a>
@@ -172,14 +140,14 @@ const FooterNewsletterReveal = ({
           >
             {letters.map((letter, i) => (
               <motion.div
-                key={i}
+                key={`${letter}-${i}`}
                 initial={reduce ? false : { opacity: 0, y: "0.25em" }}
                 whileInView={shown}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.05 }}
                 className="inline-block"
               >
-                {letter === " " ? " " : letter}
+                {letter === " " ? "\u00a0" : letter}
               </motion.div>
             ))}
           </div>
