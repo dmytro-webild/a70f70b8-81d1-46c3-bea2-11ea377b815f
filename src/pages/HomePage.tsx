@@ -24,7 +24,7 @@ export default function HomePage() {
             text: "Our Services",
             href: "#services"
           }}
-          featureImageSrc="https://img.b2bpic.net/free-photo/3d-rendering-classic-interior_23-2150943463.jpg"
+          featureImageSrc="https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798482794375-ohdqzv38.webp"
           featureImageAlt="3d rendering of classic interior"
           introDelay={1.5}
         />
