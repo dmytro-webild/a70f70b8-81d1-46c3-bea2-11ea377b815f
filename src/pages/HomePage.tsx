@@ -24,8 +24,8 @@ export default function HomePage() {
             text: "Our Services",
             href: "#services"
           }}
-          featureImageSrc="photo://minimalist blush pink beauty salon interior with arched mirror and soft natural light"
-          featureImageAlt="Calm blush pink interior with an arched mirror at Elegant Brows in Spring Valley"
+          featureImageSrc="https://img.b2bpic.net/free-photo/3d-rendering-classic-interior_23-2150943463.jpg"
+          featureImageAlt="3d rendering of classic interior"
           introDelay={1.5}
         />
       </div>
@@ -60,18 +60,18 @@ export default function HomePage() {
           ]}
           gallery={[
             {
-              imageSrc: "photo://eyebrow threading cotton thread spool and precision tweezers flat lay on soft pink marble",
-              imageAlt: "Cotton threading spool and tweezers prepared for precise brow shaping",
+              imageSrc: "https://img.b2bpic.net/free-photo/master-gently-doing-eyebrow-procedure-pretty-female-model_231208-3531.jpg",
+              imageAlt: "eyebrow threading cotton thread spool and precision tweezers flat lay on soft pink marble",
               caption: "Gentle cotton thread shaping"
             },
             {
-              imageSrc: "photo://brow lamination serum bottles and spoolie brushes arranged on soft lavender cloth",
-              imageAlt: "Brow lamination serums and spoolie brushes arranged on soft lavender cloth",
+              imageSrc: "https://img.b2bpic.net/free-photo/tube-skincare-product-with-cream-dripping_23-2152003267.jpg",
+              imageAlt: "Tube of skincare product with cream dripping",
               caption: "Lamination & custom tinting"
             },
             {
-              imageSrc: "photo://minimalist eyebrow grooming scissors brush and tinted gel flat lay in blush pink tones",
-              imageAlt: "Minimalist eyebrow grooming scissors, spoolie brush, and brow gel in blush tones",
+              imageSrc: "https://img.b2bpic.net/free-photo/headshot-cheerful-woman-applies-lipstick-does-makeup-holds-eyelashes-curler-smiles-broadly-undergoes-beauty-procedures-has-leaked-makeup-hairstyle-focused-away-poss-against-pink-studio-wall_273609-62090.jpg",
+              imageAlt: "Headshot of cheerful woman applies lipstick does makeup holds eyelashes curler smiles broadly undergoes beauty procedure",
               caption: "Detailed finishing & care"
             }
           ]}
