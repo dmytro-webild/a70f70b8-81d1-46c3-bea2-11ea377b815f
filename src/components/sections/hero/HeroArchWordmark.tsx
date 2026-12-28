@@ -10,12 +10,12 @@ type ArchImage = { imageSrc: string; imageAlt?: string };
 type Geo = { w: number; gap: number };
 
 const ARCH_ACCENTS = [
-  { bg: "bg-tint-1", Icon: Sparkles, label: "Since 2016" },
-  { bg: "bg-card", Icon: Feather, label: "Threading" },
-  { bg: "bg-tint-2", Icon: Flower2, label: "Lamination" },
+  { bg: "bg-card", Icon: Sparkles, label: "Since 2016" },
+  { bg: "bg-tint-3", Icon: Feather, label: "Threading" },
+  { bg: "bg-card", Icon: Flower2, label: "Lamination" },
   { bg: "bg-tint-3", Icon: Scissors, label: "Hair Care" },
   { bg: "bg-card", Icon: Heart, label: "Walk-Ins" },
-  { bg: "bg-tint-1", Icon: Sparkles, label: "Spring Valley" },
+  { bg: "bg-tint-3", Icon: Sparkles, label: "Spring Valley" },
 ] as const;
 
 type Cta = { text: string; href?: string };
@@ -361,10 +361,10 @@ const HeroArchWordmark = ({
                     initial={animateIn ? { y: "110%" } : false}
                     animate={{ y: "0%" }}
                     transition={{ duration: kit.base + 0.2, ease: kit.ease, delay: introDelay + 0.12 + i * 0.06 }}
-                    className={`${hideSmall} relative h-[78%] w-[clamp(5rem,14vw,13rem)] shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-t-full ${accent.bg} pb-[18%] text-deep/75`}
+                    className={`${hideSmall} relative h-[78%] w-[clamp(5rem,14vw,13rem)] shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-t-full border border-deep/15 ${accent.bg} pb-[18%] text-deep`}
                   >
-                    <Icon aria-hidden="true" strokeWidth={1.25} className="size-6 lg:size-7" />
-                    <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-80">{accent.label}</p>
+                    <Icon aria-hidden="true" strokeWidth={1.75} className="size-6 text-secondary-accent lg:size-7" />
+                    <p className="font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-deep">{accent.label}</p>
                   </motion.div>
                 );
               })}
@@ -373,7 +373,7 @@ const HeroArchWordmark = ({
                 initial={animateIn ? { y: "110%" } : false}
                 animate={{ y: "0%" }}
                 transition={{ duration: kit.base + 0.25, ease: kit.ease, delay: introDelay + 0.18 }}
-                className="relative h-full w-[clamp(12rem,42vw,22rem)] shrink-0 overflow-hidden rounded-t-full bg-card will-change-transform"
+                className="relative h-full w-[clamp(12rem,42vw,22rem)] shrink-0 overflow-hidden rounded-t-full bg-deep will-change-transform"
               >
                 <MotionMedia
                   src={featureImageSrc}
@@ -384,6 +384,10 @@ const HeroArchWordmark = ({
                   animate={{ scale: 1 }}
                   transition={{ duration: kit.base + 0.35, ease: kit.ease, delay: introDelay + 0.18 }}
                   className="size-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-linear-to-tr from-[#7b1fa2]/35 via-[#c2185b]/18 to-transparent"
                 />
               </motion.div>
 
@@ -396,10 +400,10 @@ const HeroArchWordmark = ({
                     initial={animateIn ? { y: "110%" } : false}
                     animate={{ y: "0%" }}
                     transition={{ duration: kit.base + 0.2, ease: kit.ease, delay: introDelay + 0.24 + i * 0.06 }}
-                    className={`${hideSmall} relative h-[78%] w-[clamp(5rem,14vw,13rem)] shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-t-full ${accent.bg} pb-[18%] text-deep/75`}
+                    className={`${hideSmall} relative h-[78%] w-[clamp(5rem,14vw,13rem)] shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-t-full border border-deep/15 ${accent.bg} pb-[18%] text-deep`}
                   >
-                    <Icon aria-hidden="true" strokeWidth={1.25} className="size-6 lg:size-7" />
-                    <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-80">{accent.label}</p>
+                    <Icon aria-hidden="true" strokeWidth={1.75} className="size-6 text-secondary-accent lg:size-7" />
+                    <p className="font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-deep">{accent.label}</p>
                   </motion.div>
                 );
               })}
@@ -422,7 +426,7 @@ const HeroArchWordmark = ({
               ))}
             </div>
           )}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-linear-to-t from-background to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%] bg-linear-to-t from-[#5b2a5e]/40 via-[#c2185b]/15 to-transparent" />
         </motion.div>
 
         {live && <motion.div aria-hidden="true" style={{ opacity: shade }} className="pointer-events-none absolute inset-0 z-[3] bg-black" />}

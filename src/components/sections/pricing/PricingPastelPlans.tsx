@@ -10,7 +10,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
+const tints = ["bg-background", "bg-tint-3", "bg-background"];
 const drift = [28, 64, 44];
 
 type Plan = {
@@ -70,27 +70,27 @@ const PlanCard = ({ plan, index, tint, parallax }: CardProps) => {
         transition={{ duration: kit.slow, ease: kit.ease, delay: Math.min(index, 5) * 0.1 }}
         className={cn(
           "relative flex h-full w-full flex-col gap-[clamp(1.5rem,2.4vw,2rem)] rounded-[var(--radius-card)] p-[clamp(1.5rem,2.6vw,2.25rem)] [container-type:inline-size]",
-          deep ? "bg-deep text-deep-foreground" : cn("text-deep", tints[tint % tints.length]),
+          deep ? "bg-deep text-deep-foreground" : cn("border border-deep/15 text-foreground", tints[tint % tints.length]),
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-[length:var(--text-h3)] leading-[1.1] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
+          <h3 className={cn("text-[length:var(--text-h3)] leading-[1.1] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]", deep ? "text-deep-foreground" : "text-deep")}>
             {plan.title}
           </h3>
           {deep && (
-            <p className="whitespace-nowrap rounded-full bg-accent px-3 py-[0.45rem] text-[length:var(--text-small)] font-medium leading-none text-accent-foreground">
+            <p className="whitespace-nowrap rounded-full bg-accent px-3.5 py-[0.45rem] text-[length:var(--text-small)] font-bold leading-none text-accent-foreground">
               {plan.badge ?? "Recommended"}
             </p>
           )}
         </div>
         <div className="flex flex-col gap-2">
-          <p className="whitespace-nowrap text-[length:min(var(--text-h1),16cqi)] leading-none tracking-[var(--heading-tracking)] tabular-nums [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
+          <p className={cn("whitespace-nowrap text-[length:min(var(--text-h1),16cqi)] leading-none tracking-[var(--heading-tracking)] tabular-nums [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]", !deep && "text-deep")}>
             {plan.price}
           </p>
-          {plan.period && <p className="text-[length:var(--text-small)] font-medium opacity-70">{plan.period}</p>}
+          {plan.period && <p className={cn("text-[length:var(--text-small)] font-semibold", deep ? "text-[#f8d7e8]" : "text-secondary-accent")}>{plan.period}</p>}
         </div>
         {plan.imageSrc && (
-          <div className="aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] bg-background/60">
+          <div className="aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] border border-deep/15 bg-background">
             <Media
               src={plan.imageSrc}
               alt={plan.imageAlt ?? plan.title}
@@ -100,21 +100,21 @@ const PlanCard = ({ plan, index, tint, parallax }: CardProps) => {
             />
           </div>
         )}
-        {plan.description && <p className="max-w-[32ch] text-[length:var(--text-body)] leading-[1.45] opacity-80 [overflow-wrap:anywhere]">{plan.description}</p>}
+        {plan.description && <p className={cn("max-w-[32ch] text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]", deep ? "text-white" : "text-foreground")}>{plan.description}</p>}
         {features.length > 0 && (
-          <ul className="flex flex-col gap-3 border-t border-current/15 pt-[clamp(1.25rem,2vw,1.5rem)]">
+          <ul className={cn("flex flex-col gap-3 border-t pt-[clamp(1.25rem,2vw,1.5rem)]", deep ? "border-white/25" : "border-deep/20")}>
             {features.map((feature, featureIndex) => (
               <li key={featureIndex} className="flex items-start gap-3">
-                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="mt-[0.2em] h-4 w-4 shrink-0">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" className={cn("mt-[0.25em] h-4 w-4 shrink-0", deep ? "text-[#f8d7e8]" : "text-accent")}>
                   <path d="M3 8.5l3.2 3L13 4.5" />
                 </svg>
-                <p className="min-w-0 text-[length:var(--text-small)] leading-[1.45] [overflow-wrap:anywhere]">{feature}</p>
+                <p className={cn("min-w-0 text-[length:var(--text-body)] leading-[1.45] [overflow-wrap:anywhere]", deep ? "text-white" : "text-foreground")}>{feature}</p>
               </li>
             ))}
           </ul>
         )}
         {plan.cta && (
-          <a href={plan.cta.href} className={cn("mt-auto w-full", deep ? "btn-primary" : "btn-secondary bg-background text-foreground")}>
+          <a href={plan.cta.href} className="btn-primary mt-auto w-full">
             <p className="btn-label">{plan.cta.text}</p>
           </a>
         )}
@@ -146,7 +146,7 @@ const PricingPastelPlans = ({
   }, []);
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative bg-card py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
         <div className="mx-auto mb-[clamp(1.5rem,3vw,3rem)] flex max-w-[48rem] flex-col items-center gap-[clamp(0.75rem,1.4vw,1.25rem)] text-center">
           <h2

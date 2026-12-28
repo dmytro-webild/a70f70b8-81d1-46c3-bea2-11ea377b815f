@@ -48,7 +48,7 @@ export default function Layout() {
       <main className="flex-grow" data-button="pill" data-card="default" data-pattern="none">
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-10 flex min-h-svh flex-col justify-end bg-card pt-[clamp(4rem,9svh,6rem)]">
+      <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-10 flex min-h-svh flex-col justify-end bg-background pt-[clamp(4rem,9svh,6rem)]">
         <FooterNewsletterReveal
           brand="Elegant Brows"
           socials={[
