@@ -32,7 +32,7 @@ export default function HomePage() {
           }}
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-young-woman-going-through-microblading-treatment_23-2149238659.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798481169579-lhckog7r.webp",
               imageAlt: "shampoo station in salon"
             },
             {
