@@ -171,7 +171,7 @@ export default function HomePage() {
               title: "Chair Rental",
               price: "Inquire",
               period: "for stylists",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798481169579-lhckog7r.webp",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798482709231-1j2f1qyu.webp",
               imageAlt: "Shampoo station inside Elegant Brows salon in Spring Valley",
               description: "Salon chair rentals for independent female hair stylists in Casa de Oro.",
               features: [
