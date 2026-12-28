@@ -121,18 +121,6 @@ const AboutBlurStatementVideo = ({
           </motion.svg>
         )}
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 pb-[clamp(1rem,3vw,3rem)] lg:gap-4">
-          <motion.svg
-            viewBox="0 0 40 40"
-            aria-hidden="true"
-            initial={reduce ? false : { rotate: -90, scale: 0.6 }}
-            whileInView={{ rotate: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 1.2, ease: kit.ease }}
-            className="size-6 lg:size-8"
-          >
-            <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" strokeWidth="1" />
-            <path d="M20 8v24M8 20h24" stroke="currentColor" strokeWidth="1" />
-          </motion.svg>
           <div className="h-8 w-px lg:h-12">
             <DrawOnScroll d="M0.5 0 V48" viewBox="0 0 1 48" strokeWidth={1} className="h-full text-current opacity-50" />
           </div>
