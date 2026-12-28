@@ -36,7 +36,7 @@ const LoaderArchRise = ({ label, title, brand, onComplete }: LoaderArchRiseProps
       onComplete={onComplete}
       liftAt={1.1}
       doneAt={2}
-      curtainClassNames={["text-tint-1", "text-tint-3", "text-foreground"]}
+      curtainClassNames={["text-tint-1", "text-tint-3", "text-deep"]}
       intro={
         <>
           {text && (
@@ -45,7 +45,7 @@ const LoaderArchRise = ({ label, title, brand, onComplete }: LoaderArchRiseProps
                 initial={{ y: "110%" }}
                 animate={{ y: "0%" }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-                className="text-center font-[family-name:var(--font-heading)] text-[length:max(1.5rem,var(--text-h3))] leading-[1.1] tracking-[var(--heading-tracking)] text-primary-foreground"
+                className="text-center font-[family-name:var(--font-heading)] text-[length:max(1.5rem,var(--text-h3))] font-bold leading-[1.1] tracking-[var(--heading-tracking)] text-white"
               >
                 {text}
               </motion.p>

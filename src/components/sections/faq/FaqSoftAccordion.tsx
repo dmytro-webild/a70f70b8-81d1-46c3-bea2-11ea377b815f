@@ -50,7 +50,7 @@ const FaqSoftAccordion = ({
         <div className="grid grid-cols-1 gap-x-[var(--gap)] gap-y-10 lg:grid-cols-12">
           <div className="flex min-w-0 flex-col gap-5 lg:col-span-5">
             {label && (
-              <p className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[var(--label-tracking)] text-muted-foreground before:h-2.5 before:w-2 before:shrink-0 before:rounded-t-full before:bg-tint-3 before:content-['']">
+              <p className="flex items-center gap-2 font-mono text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-muted-foreground before:h-2.5 before:w-2 before:shrink-0 before:rounded-t-full before:bg-accent before:content-['']">
                 {label}
               </p>
             )}
@@ -99,8 +99,8 @@ const FaqSoftAccordion = ({
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: kit.base, ease: kit.ease, delay: Math.min(index, 5) * 0.05 }}
                   className={cn(
-                    "overflow-hidden rounded-[var(--radius-card)] transition-colors duration-[var(--dur-fast)]",
-                    isOpen ? "bg-tint-1 text-deep" : "bg-card text-card-foreground",
+                    "overflow-hidden rounded-[var(--radius-card)] border transition-colors duration-[var(--dur-fast)]",
+                    isOpen ? "border-secondary-accent/40 bg-tint-3 text-foreground" : "border-deep/15 bg-card text-foreground",
                   )}
                 >
                   <h3>
@@ -112,17 +112,17 @@ const FaqSoftAccordion = ({
                       onClick={() => setOpenIndex(isOpen ? null : index)}
                       className="flex w-full cursor-pointer items-center justify-between gap-4 px-[clamp(1.25rem,2.4vw,2rem)] py-[clamp(1.1rem,2vw,1.5rem)] text-left"
                     >
-                      <span className="text-[length:var(--text-h3)] leading-[1.15] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
+                      <span className="text-[length:var(--text-h3)] leading-[1.15] tracking-[var(--heading-tracking)] text-deep [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
                         {item.question}
                       </span>
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "grid size-9 shrink-0 place-items-center rounded-full border border-current/20 transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)]",
-                          isOpen && "rotate-45",
+                          "grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-[var(--dur-fast)] ease-[var(--ease-out)]",
+                          isOpen ? "rotate-45 border-accent bg-accent text-white" : "border-deep/30 text-deep",
                         )}
                       >
-                        <Plus strokeWidth={1.5} className="size-4" />
+                        <Plus strokeWidth={2} className="size-4" />
                       </span>
                     </button>
                   </h3>
@@ -138,7 +138,7 @@ const FaqSoftAccordion = ({
                         transition={{ duration: reduce ? 0.15 : 0.35, ease: kit.ease }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-[60ch] px-[clamp(1.25rem,2.4vw,2rem)] pb-[clamp(1.25rem,2.2vw,1.75rem)] text-[length:var(--text-body)] leading-[1.65] opacity-85 [overflow-wrap:anywhere]">
+                        <p className="max-w-[60ch] px-[clamp(1.25rem,2.4vw,2rem)] pb-[clamp(1.25rem,2.2vw,1.75rem)] text-[length:var(--text-body)] leading-[1.65] text-foreground [overflow-wrap:anywhere]">
                           {item.answer}
                         </p>
                       </motion.div>
@@ -158,13 +158,13 @@ const FaqSoftAccordion = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: kit.base, ease: kit.ease }}
-            className="mt-[clamp(3rem,6vw,5rem)] grid grid-cols-1 items-center gap-6 rounded-[var(--radius-card)] bg-card p-[clamp(1.5rem,3vw,2.75rem)] lg:grid-cols-12"
+            className="mt-[clamp(3rem,6vw,5rem)] grid grid-cols-1 items-center gap-6 rounded-[var(--radius-card)] border border-deep/15 bg-card p-[clamp(1.5rem,3vw,2.75rem)] lg:grid-cols-12"
           >
             <div className="flex items-center gap-3 lg:col-span-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-tint-2 text-deep">
-                <MapPin aria-hidden="true" strokeWidth={1.5} className="size-5" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary-accent text-white">
+                <MapPin aria-hidden="true" strokeWidth={1.75} className="size-5" />
               </span>
-              <h3 className="text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
+              <h3 className="text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] text-deep [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
                 {areasTitle ?? "Areas We Serve"}
               </h3>
             </div>

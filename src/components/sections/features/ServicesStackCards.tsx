@@ -9,7 +9,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
+const tints = ["bg-card", "bg-tint-3", "bg-card"];
 
 type Service = { title: string; description?: string; tags?: string[]; imageSrc?: string; imageAlt?: string };
 
@@ -57,7 +57,7 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
       >
         <motion.div
           style={{ scale }}
-          className={cn("relative origin-top overflow-hidden rounded-[var(--radius-card)] text-deep", tints[index % tints.length])}
+          className={cn("relative origin-top overflow-hidden rounded-[var(--radius-card)] border border-deep/15 text-foreground", tints[index % tints.length])}
         >
           <div
             className={cn(
@@ -72,7 +72,7 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
               variants={blur}
               custom={0.05}
               className={cn(
-                "whitespace-nowrap text-[length:var(--text-small)] font-medium leading-none tabular-nums opacity-70",
+                "whitespace-nowrap text-[length:var(--text-small)] font-bold leading-none tabular-nums text-secondary-accent",
                 item.imageSrc ? "col-start-1 row-start-1 lg:col-span-7" : "col-start-1",
               )}
             >
@@ -122,7 +122,7 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
                     variants={blur}
                     custom={0.18}
                     className={cn(
-                      "text-[length:var(--text-body)] leading-[1.6] opacity-85 [overflow-wrap:anywhere]",
+                      "text-[length:var(--text-body)] leading-[1.65] text-foreground [overflow-wrap:anywhere]",
                       item.imageSrc ? "max-w-[36ch]" : "max-w-[62ch]",
                     )}
                   >
@@ -134,7 +134,7 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
                     {tags.map((tag, tagIndex) => (
                       <p
                         key={tagIndex}
-                        className="whitespace-nowrap rounded-full border border-current/20 px-3 py-[0.45rem] font-mono text-[length:var(--text-label)] uppercase leading-none tracking-[var(--label-tracking)]"
+                        className="whitespace-nowrap rounded-full border border-secondary-accent/40 bg-white/45 px-3 py-[0.45rem] font-mono text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep"
                       >
                         {tag}
                       </p>

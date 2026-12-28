@@ -10,52 +10,53 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #4a3b4f;
-  --primary-cta-text: #fdf2f6;
-  --secondary-cta: #f3eaf8;
-  --secondary-cta-text: #4a3b4f;
-  --background-accent: #d9628f;
+  --primary-cta: #c2185b;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #c2185b;
+  --secondary-cta-text: #ffffff;
+  --background-accent: #c2185b;
+  --secondary-accent: #7b1fa2;
 
-  --background: #fdf2f6;
-  --foreground: #4a3b4f;
-  --card: #f3eaf8;
-  --card-foreground: var(--foreground);
+  --background: #f8d7e8;
+  --foreground: #2a1f2d;
+  --card: #e9d5f5;
+  --card-foreground: #2a1f2d;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #f3eaf8;
-  --muted-foreground: #6e6272;
+  --muted: #e9d5f5;
+  --muted-foreground: #3a1a3d;
   --accent: var(--background-accent);
-  --accent-foreground: #2c1d31;
+  --accent-foreground: #ffffff;
   --deep: #5b2a5e;
-  --deep-foreground: #fdf2f6;
-  --destructive: #f35b3a;
-  --destructive-foreground: #252525;
-  --border: #eadde2;
-  --input: #d8c9cf;
-  --ring: var(--primary-cta);
-  --tint-1: #f3d5de;
-  --tint-2: #ffcde7;
-  --tint-3: #f6d0db;
+  --deep-foreground: #ffffff;
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
+  --border: #d5b2d8;
+  --input: #be94c4;
+  --ring: var(--secondary-accent);
+  --tint-1: #f8d7e8;
+  --tint-2: #e9d5f5;
+  --tint-3: #f2c4dc;
 
   --font-heading: "Cormorant Garamond", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Lora", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "DM Mono", ui-monospace, Menlo, monospace;
-  --heading-weight: 500;
-  --heading-tracking: -0.035em;
-  --heading-leading: 1;
-  --text-display: clamp(4.5rem, 2.4rem + 9vw, 12rem);
-  --text-h1: clamp(2.75rem, 2rem + 3vw, 4.5rem);
-  --text-h2: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);
-  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
-  --text-body-lg: clamp(1.125rem, 1.02rem + 0.45vw, 1.5rem);
-  --text-body: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
-  --text-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
-  --text-label: 0.8125rem;
-  --label-tracking: 0.02em;
+  --heading-weight: 700;
+  --heading-tracking: -0.03em;
+  --heading-leading: 1.02;
+  --text-display: clamp(4.75rem, 2.6rem + 9.2vw, 12.5rem);
+  --text-h1: clamp(3rem, 2.25rem + 3.2vw, 5rem);
+  --text-h2: clamp(2.125rem, 1.65rem + 1.8vw, 3.375rem);
+  --text-h3: clamp(1.5rem, 1.3rem + 0.85vw, 2.125rem);
+  --text-body-lg: clamp(1.25rem, 1.125rem + 0.5vw, 1.625rem);
+  --text-body: 1.0625rem;
+  --text-small: clamp(1rem, 0.96rem + 0.1vw, 1.0625rem);
+  --text-label: 0.875rem;
+  --label-tracking: 0.03em;
   --label-case: uppercase;
 
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
@@ -79,6 +80,12 @@
 
 }
 
+@media (min-width: 55rem) {
+  :root {
+    --text-body: 1.125rem;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -94,6 +101,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-secondary-accent: var(--secondary-accent);
   --color-deep: var(--deep);
   --color-deep-foreground: var(--deep-foreground);
   --color-destructive: var(--destructive);
@@ -117,7 +125,7 @@
 @layer base {
   * {
     border-color: var(--color-border);
-    outline-color: color-mix(in srgb, var(--color-ring) 30%, transparent);
+    outline-color: color-mix(in srgb, var(--color-ring) 35%, transparent);
   }
 
   ::selection {
@@ -130,6 +138,7 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: "Lora", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: var(--text-body);
     font-weight: 400;
     letter-spacing: -0.01em;
     min-height: 100vh;
@@ -140,6 +149,22 @@
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
+    color: var(--deep);
+  }
+
+  [data-tone="deep"] h1,
+  [data-tone="deep"] h2,
+  [data-tone="deep"] h3,
+  [data-tone="deep"] h4,
+  [data-tone="deep"] h5,
+  [data-tone="deep"] h6,
+  [data-nav-dark] h1,
+  [data-nav-dark] h2,
+  [data-nav-dark] h3,
+  [data-nav-dark] h4,
+  [data-nav-dark] h5,
+  [data-nav-dark] h6 {
+    color: inherit;
   }
 }
 
@@ -153,14 +178,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    min-height: 2.75rem;
-    padding: 0.625rem 1.125rem;
+    min-height: 2.875rem;
+    padding: 0.6875rem 1.25rem;
     border-radius: var(--radius-button);
     font-family: var(--font-body);
     font-size: var(--text-small);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
     text-align: center;
     white-space: nowrap;
     cursor: pointer;
@@ -176,7 +201,7 @@
     position: absolute;
     inset: -1px;
     z-index: -1;
-    background: var(--accent);
+    background: var(--secondary-accent);
     clip-path: inset(100% 0 0 0 round var(--radius-button));
     transition: clip-path var(--dur-base) var(--ease-out);
   }
@@ -192,6 +217,7 @@
     position: relative;
     display: inline-block;
     margin: 0;
+    font-weight: 700;
   }
 
   .btn-primary {
@@ -201,7 +227,7 @@
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    color: var(--accent-foreground);
+    color: #ffffff;
   }
 
   .btn-secondary {
@@ -211,7 +237,7 @@
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    color: var(--accent-foreground);
+    color: #ffffff;
   }
 
   .btn-link {
@@ -220,19 +246,20 @@
     gap: 0.5rem;
     font-family: var(--font-body);
     font-size: var(--text-body);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.2;
-    color: var(--foreground);
+    color: var(--accent);
     background-image: linear-gradient(currentColor, currentColor);
-    background-size: 1.75rem 1px;
+    background-size: 1.75rem 2px;
     background-position: 0 100%;
     background-repeat: no-repeat;
     padding-bottom: 0.375rem;
-    transition: background-size var(--dur-base) var(--ease-out);
+    transition: background-size var(--dur-base) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
   .btn-link:hover {
-    background-size: 100% 1px;
+    color: var(--secondary-accent);
+    background-size: 100% 2px;
   }
 
   [data-button="pill"] .btn-primary,
@@ -288,17 +315,17 @@
 [data-tone="deep"] {
   --background: var(--deep);
   --foreground: var(--deep-foreground);
-  --card: #f3eaf8;
+  --card: #48204b;
   --card-foreground: var(--deep-foreground);
-  --primary: var(--deep-foreground);
-  --primary-foreground: var(--deep);
-  --secondary: #f3eaf8;
-  --secondary-foreground: var(--deep-foreground);
-  --muted: #f3eaf8;
-  --muted-foreground: #6e6272;
-  --border: #eadde2;
-  --input: #d8c9cf;
-  --ring: var(--deep-foreground);
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--primary-cta);
+  --secondary-foreground: var(--primary-cta-text);
+  --muted: #48204b;
+  --muted-foreground: #f8d7e8;
+  --border: #8d5c94;
+  --input: #b282b8;
+  --ring: #f8d7e8;
   background-color: var(--background);
   color: var(--foreground);
 }

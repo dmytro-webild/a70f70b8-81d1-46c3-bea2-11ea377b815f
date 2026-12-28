@@ -97,7 +97,7 @@ const AboutBlurStatementVideo = ({
   return (
     <section
       aria-label={ariaLabel ?? title}
-      className={cn("relative rounded-t-[50vw] bg-background pb-[var(--section-space)] text-foreground [:has(>&)]:bg-transparent!", className)}
+      className={cn("relative rounded-t-[50vw] bg-card pb-[var(--section-space)] text-foreground [:has(>&)]:bg-transparent!", className)}
     >
       <div className="relative aspect-[2/1] w-full">
         {curveText && (
@@ -113,7 +113,7 @@ const AboutBlurStatementVideo = ({
             <defs>
               <path id={pathId} d="M 100 500 A 400 400 0 0 1 900 500" fill="none" />
             </defs>
-            <text fill="currentColor" fontSize={38} textAnchor="middle" letterSpacing="0.12em" className="[font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
+            <text fill="var(--deep)" fontSize={40} textAnchor="middle" letterSpacing="0.1em" className="[font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
               <textPath href={`#${pathId}`} startOffset="50%">
                 {curveText}
               </textPath>
@@ -122,7 +122,7 @@ const AboutBlurStatementVideo = ({
         )}
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 pb-[clamp(1rem,3vw,3rem)] lg:gap-4">
           <div className="h-8 w-px lg:h-12">
-            <DrawOnScroll d="M0.5 0 V48" viewBox="0 0 1 48" strokeWidth={1} className="h-full text-current opacity-50" />
+            <DrawOnScroll d="M0.5 0 V48" viewBox="0 0 1 48" strokeWidth={1.5} className="h-full text-secondary-accent" />
           </div>
           {curveLabel && (
             <motion.p
@@ -130,7 +130,7 @@ const AboutBlurStatementVideo = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: kit.base, ease: kit.ease }}
-              className="flex items-center gap-2 text-center text-[length:var(--text-small)] font-medium leading-none text-muted-foreground before:h-3 before:w-2.5 before:shrink-0 before:rounded-t-full before:bg-tint-3 before:content-['']"
+              className="flex items-center gap-2 text-center text-[length:var(--text-small)] font-semibold leading-none text-muted-foreground before:h-3 before:w-2.5 before:shrink-0 before:rounded-t-full before:bg-accent before:content-['']"
             >
               {curveLabel.replace(/^\(\s*|\s*\)$/g, "")}
             </motion.p>
@@ -138,7 +138,7 @@ const AboutBlurStatementVideo = ({
         </div>
       </div>
       <div className="mx-auto w-[var(--container)] pb-[clamp(2rem,4vw,3.5rem)] pt-[clamp(2.5rem,6vw,5rem)]">
-        <h2 ref={titleRef} className="max-w-[22em] text-balance text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
+        <h2 ref={titleRef} className="max-w-[22em] text-balance text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] text-deep [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
           <p className="sr-only">{title}</p>
           <div aria-hidden="true">
             {words.map((word, index) => (
@@ -166,8 +166,8 @@ const AboutBlurStatementVideo = ({
             className="mt-[clamp(2rem,4vw,3rem)] grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-12"
           >
             {body && (
-              <div className="rounded-[var(--radius-card)] bg-card p-[clamp(1.5rem,3vw,2.75rem)] lg:col-span-7">
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              <div className="rounded-[var(--radius-card)] border border-deep/15 bg-background p-[clamp(1.5rem,3vw,2.75rem)] lg:col-span-7">
+                <p className="font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-secondary-accent">
                   Our Story
                 </p>
                 <p className="mt-4 text-[length:var(--text-body)] leading-[1.7] text-foreground [overflow-wrap:anywhere]">
@@ -180,21 +180,21 @@ const AboutBlurStatementVideo = ({
               <div className="grid grid-cols-1 gap-[var(--gap)] sm:grid-cols-2 lg:col-span-5">
                 {highlights.map((item, idx) => {
                   const Icon = HIGHLIGHT_ICONS[item.icon];
-                  const bg = idx % 3 === 0 ? "bg-tint-1" : idx % 3 === 1 ? "bg-tint-2" : "bg-tint-3";
+                  const bg = idx % 2 === 0 ? "bg-tint-1" : "bg-tint-3";
                   return (
                     <div
                       key={`${item.title}-${idx}`}
                       className={cn(
-                        "flex flex-col justify-between gap-4 rounded-[var(--radius-card)] p-[clamp(1.25rem,2.2vw,1.75rem)] text-deep",
+                        "flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-deep/15 p-[clamp(1.25rem,2.2vw,1.75rem)] text-foreground",
                         bg,
                       )}
                     >
-                      <Icon aria-hidden="true" strokeWidth={1.5} className="size-5 opacity-80" />
+                      <Icon aria-hidden="true" strokeWidth={1.75} className="size-5 text-secondary-accent" />
                       <div>
-                        <p className="text-[length:var(--text-h3)] leading-[1.1] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
+                        <p className="text-[length:var(--text-h3)] leading-[1.1] tracking-[var(--heading-tracking)] text-deep [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
                           {item.title}
                         </p>
-                        <p className="mt-1.5 text-[length:var(--text-small)] leading-[1.45] opacity-80">
+                        <p className="mt-1.5 text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
                           {item.detail}
                         </p>
                       </div>
@@ -214,13 +214,13 @@ const AboutBlurStatementVideo = ({
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.12 }}
             className="mt-[clamp(2rem,4vw,3.25rem)]"
           >
-            <p className="mb-4 flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground before:h-2.5 before:w-2 before:shrink-0 before:rounded-t-full before:bg-tint-3 before:content-['']">
+            <p className="mb-4 flex items-center gap-2 font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground before:h-2.5 before:w-2 before:shrink-0 before:rounded-t-full before:bg-accent before:content-['']">
               Brow Work & Tools
             </p>
             <div className="grid grid-cols-1 gap-[var(--gap)] sm:grid-cols-3">
               {gallery.slice(0, 3).map((item, idx) => (
                 <figure key={`${item.imageAlt}-${idx}`} className="flex flex-col gap-3">
-                  <div className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] bg-card">
+                  <div className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] border border-deep/15 bg-background">
                     <Media
                       src={item.imageSrc}
                       alt={item.imageAlt}
@@ -230,7 +230,7 @@ const AboutBlurStatementVideo = ({
                     />
                   </div>
                   {item.caption && (
-                    <figcaption className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
+                    <figcaption className="text-[length:var(--text-small)] font-medium leading-[1.4] text-muted-foreground">
                       {item.caption}
                     </figcaption>
                   )}
