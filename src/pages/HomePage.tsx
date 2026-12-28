@@ -40,7 +40,7 @@ export default function HomePage() {
               imageAlt: "beautician using thread on brows"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/female-master-checks-contour-eyebrows-with-thread_231208-3527.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/female-master-checks-contour-eyebrows-with-thread_231208-3527.jpg?_wi=1",
               imageAlt: "Female master checks the contour of the eyebrows with thread"
             },
             {
@@ -79,7 +79,7 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
           title="Elegant Brows® provides precise eyebrow threading and personal care in Spring Valley since 2016."
-          imageSrc="https://img.b2bpic.net/free-photo/female-master-checks-contour-eyebrows-with-thread_231208-3527.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/female-master-checks-contour-eyebrows-with-thread_231208-3527.jpg?_wi=2"
           imageAlt="Female master checks the contour of the eyebrows with thread"
           curveText="Precise eyebrow threading in Spring Valley"
           curveLabel="About Elegant Brows"
