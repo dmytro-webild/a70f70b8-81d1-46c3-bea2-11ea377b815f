@@ -60,17 +60,17 @@ export default function HomePage() {
           ]}
           gallery={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798482794375-ohdqzv38.webp",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798482894977-e3vspzvw.webp",
               imageAlt: "eyebrow threading cotton thread spool and precision tweezers flat lay on soft pink marble",
               caption: "Gentle cotton thread shaping"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/tube-skincare-product-with-cream-dripping_23-2152003267.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798482947433-oz48xde4.webp",
               imageAlt: "Tube of skincare product with cream dripping",
               caption: "Lamination & custom tinting"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/headshot-cheerful-woman-applies-lipstick-does-makeup-holds-eyelashes-curler-smiles-broadly-undergoes-beauty-procedures-has-leaked-makeup-hairstyle-focused-away-poss-against-pink-studio-wall_273609-62090.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3CAbs2mtVAarsbwSrty8hTuKmCw/uploaded-1798482992382-0h2l8wz5.webp",
               imageAlt: "Headshot of cheerful woman applies lipstick does makeup holds eyelashes curler smiles broadly undergoes beauty procedure",
               caption: "Detailed finishing & care"
             }
